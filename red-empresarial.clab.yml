@@ -1,0 +1,24 @@
+name: empresa-segura
+
+topology:
+  nodes:
+    router-hq:
+      kind: linux
+      image: quay.io/frrouting/frr:10.0.1
+    router-sucursal:
+      kind: linux
+      image: quay.io/frrouting/frr:10.0.1
+    servidor-dmz:
+      kind: linux
+      image: alpine:latest
+    atacante-kali:
+      kind: linux
+      image: alpine:latest
+
+  links:
+    # Enlace WAN entre Sede Principal (HQ) y Sucursal
+    - endpoints: ["router-hq:eth1", "router-sucursal:eth1"]
+    # Enlace LAN hacia el servidor interno en HQ
+    - endpoints: ["router-hq:eth2", "servidor-dmz:eth1"]
+    # Enlace externo desde donde simularás ataques
+    - endpoints: ["router-sucursal:eth2", "atacante-kali:eth1"]
